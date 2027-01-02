@@ -426,9 +426,7 @@ class SpeakerAssignmentDialog(QDialog,DanspMixin):
             btn = QPushButton("\u23F5")
             btn.setObjectName("playBtn")
             btn.setCursor(Qt.PointingHandCursor)
-            s = data['start_time']
-            e = data['end_time']
-            btn.clicked.connect(lambda checked=False, _s=s, _e=e: self._play_segment(_s, _e))
+            btn.clicked.connect(lambda checked=False, _row=row: self._play_current_subtitle(_row, 5))
             self.table.setCellWidget(row, 7, btn)
             
             # 第6列：Text（可编辑）

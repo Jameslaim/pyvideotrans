@@ -32,6 +32,20 @@ class DanspMixin:
                 }
             """
 
+    def _play_current_subtitle(self, row, start_col):
+        """试听时使用用户当前编辑的时间，与保存字幕时一致。"""
+        from videotrans.configure.config import tr
+
+        try:
+            start_ms = max(0, int(float(self.table.item(row, start_col).text().strip()) * 1000))
+            end_ms = max(0, int(float(self.table.item(row, start_col + 1).text().strip()) * 1000))
+            if end_ms <= start_ms:
+                raise ValueError
+        except (AttributeError, ValueError, OverflowError):
+            self.video_status.setText(f"{tr('error')}: {tr('Start Time')} / {tr('End Time')}")
+            return
+        self._play_segment(start_ms, end_ms)
+
         # --- 字号调整函数 ---
     def change_table_font_size(self, delta: int):
         # 1. 统一获取当前 pointSize
